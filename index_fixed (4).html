@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIAKAD TK Islam Al Kartiyah - Ultimate Edition</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+/* --- RESET & VARIABLES --- */
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Quicksand', sans-serif; }
+
+:root {
+    --bg-main: #F4F7FE;
+    --white: #FFFFFF;
+    --text-dark: #2B3674;
+    --text-gray: #A3AED1;
+    --primary: #4318FF;
+    --blue: #00B5D8;
+    --orange: #FF9F1C;
+    --green: #05CD99;
+    --red: #EE5D50;
+    --shadow: 0px 10px 20px rgba(0, 0, 0, 0.03);
+    --radius: 20px;
+}
+
+body { 
+    background-color: var(--bg-main); 
+    color: var(--text-dark); 
+    overflow: hidden; 
+}
+
+/* --- LAYOUT UTAMA --- */
+.app-container { 
+    display: flex; 
+    width: 100vw; 
+    height: 100vh; 
+}
+
+/* --- SIDEBAR --- */
+.sidebar { 
+    width: 280px; 
+    background: var(--white); 
+    display: flex; 
+    flex-direction: column; 
+    padding: 30px 20px; 
+    box-shadow: var(--shadow); 
+    z-index: 10; 
+    flex-shrink: 0; 
+}
+
+.brand { 
+    display: flex; 
+    flex-direction: column; 
+    align-items: center; 
+    justify-content: center; 
+    gap: 8px; 
+    margin-bottom: 40px; 
+    padding: 25px 15px; 
+    background: linear-gradient(135deg, var(--primary), #868CFF); 
+    border-radius: var(--radius); 
+    text-align: center; 
+    box-shadow: 0 10px 20px rgba(67, 24, 255, 0.2); 
+}
+
+.brand-icon { 
+    background: rgba(255, 255, 255, 0.2); 
+    color: var(--white); 
+    width: 55px; 
+    height: 55px; 
+    border-radius: 15px; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    font-size: 1.8rem; 
+    backdrop-filter: blur(5px); 
+}
+
+.brand h2 { 
+    font-weight: 700; 
+    color: var(--white); 
+    font-size: 1.15rem; 
+    line-height: 1.4; 
+    word-wrap: break-word; 
+    width: 100%; 
+}
+
+.brand-badge { 
+    background: var(--orange); 
+    color: white; 
+    font-size: 0.75rem; 
+    padding: 4px 12px; 
+    border-radius: 20px; 
+    font-weight: 700; 
+    letter-spacing: 0.5px; 
+    margin-top: 5px; 
+}
+
+/* MENU NAVIGASI */
+.nav-menu { 
+    list-style: none; 
+    display: flex; 
+    flex-direction: column; 
+    gap: 10px; 
+    height: 100%; 
+}
+
+.nav-menu li { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    padding: 15px 20px; 
+    border-radius: 15px; 
+    cursor: pointer; 
+    color: var(--text-gray); 
+    font-weight: 600; 
+    transition: 0.3s; 
+}
+
+.nav-menu li:hover { 
+    background: #f4f7fe; 
+    color: var(--primary); 
+}
+
+.nav-menu li.active { 
+    background: var(--primary); 
+    color: var(--white); 
+    box-shadow: 0 5px 15px rgba(67, 24, 255, 0.2); 
+}
+
+.nav-menu li i { 
+    font-size: 1.2rem; 
+    width: 25px; 
+}
+
+.menu-logout {
+    margin-top: auto !important; 
+    border: 1px solid #fee2e2 !important;
+    background: #fff5f5;
+    color: var(--red) !important;
+    font-weight: 700 !important;
+    transition: 0.3s;
+}
+
+.menu-logout:hover {
+    background: var(--red) !important;
+    color: white !important;
+}
+
+/* --- MAIN WORKSPACE & HEADER --- */
+.workspace { 
+    flex: 1; 
+    display: flex; 
+    flex-direction: column; 
+    overflow-y: auto; 
+    background-color: var(--bg-main); 
+}
+
+.topbar { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    padding: 30px 40px; 
+}
+
+.page-title-header h1 { font-size: 2rem; font-weight: 700; }
+.date-today { color: var(--text-gray); font-weight: 500; }
+
+.profile-widget { 
+    display: flex; 
+    align-items: center; 
+    gap: 15px; 
+    background: var(--white); 
+    padding: 10px 20px; 
+    border-radius: 30px; 
+    box-shadow: var(--shadow); 
+}
+
+/* CSS EDIT FOTO PROFIL KANAN ATAS */
+.avatar-container {
+    position: relative;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.avatar-container img { 
+    width: 100%; 
+    height: 100%; 
+    border-radius: 50%; 
+    object-fit: cover; /* Agar foto tidak gepeng */
+}
+
+/* Ikon pensil saat hover */
+.edit-avatar-icon {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5); /* Gelap transparan */
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    opacity: 0;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.avatar-container:hover .edit-avatar-icon {
+    opacity: 1;
+}
+
+.profile-name strong { display: block; font-size: 1rem; }
+.profile-name span { color: var(--text-gray); font-size: 0.8rem; font-weight: 600; }
+
+/* CSS UNTUK DROPDOWN LOGOUT KANAN ATAS */
+.profile-dropdown {
+    position: absolute;
+    top: 110%;
+    right: 0;
+    background: var(--white);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+    border-radius: 15px;
+    padding: 10px;
+    width: 200px;
+    z-index: 100;
+    display: none;
+    flex-direction: column;
+}
+.profile-dropdown.show {
+    display: flex;
+    animation: slideDown 0.3s ease forwards;
+}
+.dropdown-item {
+    padding: 12px 15px;
+    color: var(--red);
+    font-weight: 700;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: 0.3s;
+    cursor: pointer;
+}
+.dropdown-item:hover {
+    background: #fff5f5;
+}
+
+.content-area { padding: 0 40px 40px 40px; }
+
+.view-panel { 
+    display: none; 
+    animation: slideUp 0.4s ease forwards; 
+    opacity: 0; 
+    transform: translateY(20px); 
+}
+
+.view-panel.active { display: block; }
+
+@keyframes slideUp { 
+    to { opacity: 1; transform: translateY(0); } 
+}
+@keyframes slideDown { 
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); } 
+}
+
+/* --- DASHBOARD & GRAFIK --- */
+.widget-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-bottom: 30px; }
+.widget { background: var(--white); padding: 25px; border-radius: var(--radius); display: flex; align-items: center; gap: 20px; box-shadow: var(--shadow); }
+.widget-icon { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--white); }
+
+.color-blue .widget-icon { background: var(--blue); } 
+.color-green .widget-icon { background: var(--green); } 
+.color-orange .widget-icon { background: var(--orange); }
+
+.widget-data h3 { font-size: 1rem; color: var(--text-gray); font-weight: 600; }
+.widget-data h2 { font-size: 1.8rem; font-weight: 700; }
+
+.chart-wrapper { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+.chart-card { background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.chart-card h3 { font-size: 1.1rem; margin-bottom: 20px; display: flex; align-items: center; gap: 10px; color: var(--text-dark); }
+.chart-card h3 i { color: var(--primary); }
+.canvas-container { height: 250px; display: flex; justify-content: center; align-items: center; }
+.dashboard-illustration { background: linear-gradient(135deg, var(--primary), #868CFF); color: white; display: flex; align-items: center; }
+
+/* --- DATA SISWA & PORTOFOLIO --- */
+.action-bar { display: flex; justify-content: space-between; margin-bottom: 25px; }
+.input-search { padding: 12px 20px; border-radius: 15px; border: none; outline: none; width: 350px; box-shadow: var(--shadow); font-weight: 500; font-size: 1rem; }
+.btn-action { background: var(--primary); color: var(--white); border: none; padding: 12px 25px; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.3s; display: inline-flex; align-items: center; gap: 8px; font-size: 1rem; }
+.btn-action:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(67, 24, 255, 0.3); }
+
+.student-cards-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 25px; }
+.student-card { background: var(--white); padding: 25px 20px; border-radius: var(--radius); text-align: center; box-shadow: var(--shadow); transition: 0.3s; position: relative; }
+.student-card:hover { transform: translateY(-5px); }
+.student-avatar { width: 80px; height: 80px; border-radius: 50%; background: #e0e5f2; margin: 0 auto 15px auto; display: flex; align-items: center; justify-content: center; font-size: 2rem; color: var(--primary); }
+.student-card h3 { font-size: 1.1rem; margin-bottom: 5px; }
+.badge-kelas { display: inline-block; background: #E9EDF7; color: var(--primary); padding: 5px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; margin-bottom: 15px; }
+.btn-delete-card { background: #ffe5e5; color: var(--red); border: none; width: 35px; height: 35px; border-radius: 50%; cursor: pointer; position: absolute; top: 15px; right: 15px; transition: 0.3s; }
+.btn-delete-card:hover { background: var(--red); color: white; }
+
+.btn-porto { background: #868CFF; color: white; padding: 8px 15px; border-radius: 10px; border: none; cursor: pointer; font-size: 0.85rem; font-weight: bold; margin-top: 10px; width: 100%; transition: 0.3s;}
+.btn-porto:hover { background: var(--primary); }
+.porto-img-box { position: relative; width: 100%; padding-top: 100%; border-radius: 10px; overflow: hidden; border: 2px solid #e0e5f2; }
+.porto-img-box img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+.btn-del-foto { position: absolute; top: 5px; right: 5px; background: rgba(238, 93, 80, 0.9); color: white; border: none; width: 25px; height: 25px; border-radius: 50%; cursor: pointer; z-index: 2; }
+
+/* --- INPUT PERKEMBANGAN --- */
+.split-layout { display: flex; gap: 30px; height: calc(100vh - 180px); }
+.split-left { width: 30%; background: var(--white); border-radius: var(--radius); padding: 25px; box-shadow: var(--shadow); overflow-y: auto; }
+.split-right { width: 70%; background: var(--white); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); overflow-y: auto; }
+.split-left h3, .split-right h3 { margin-bottom: 20px; border-bottom: 2px solid var(--bg-main); padding-bottom: 10px; }
+
+.student-list-item { display: flex; align-items: center; gap: 15px; padding: 15px; border-radius: 15px; cursor: pointer; transition: 0.3s; border: 1px solid transparent; margin-bottom: 10px;}
+.student-list-item:hover { background: var(--bg-main); }
+.student-list-item.selected { background: #eef2ff; border: 1px solid var(--primary); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.form-section { background: var(--bg-main); padding: 20px; border-radius: 15px; }
+.form-section h4 { color: var(--primary); margin-bottom: 5px; font-size: 1rem; }
+.indicator { font-size: 0.85rem; color: var(--text-gray); margin-bottom: 15px; font-weight: 600; line-height: 1.4; }
+.radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.radio-group label { background: var(--white); padding: 8px 10px; border-radius: 10px; cursor: pointer; font-weight: 700; font-size: 0.85rem; display: flex; align-items: center; gap: 8px; border: 1px solid #e0e5f2; transition: 0.3s; justify-content: center; }
+.radio-group label:hover { border-color: var(--primary); }
+textarea { width: 100%; border: 1px solid #e0e5f2; padding: 15px; border-radius: 10px; resize: none; outline: none; font-weight: 500; font-family: 'Quicksand'; }
+
+/* --- RAPORT & TABEL RESPONSIVE --- */
+.raport-container { background: var(--white); border-radius: var(--radius); padding: 30px; box-shadow: var(--shadow); }
+.table-responsive { width: 100%; overflow-x: auto; border-radius: 10px; }
+.modern-table { width: 100%; border-collapse: collapse; min-width: 900px; }
+.modern-table th { text-align: left; padding: 15px; color: var(--text-gray); font-weight: 600; border-bottom: 2px solid var(--bg-main); background: #fafbfc; }
+.modern-table td { padding: 15px; font-weight: 500; border-bottom: 1px solid var(--bg-main); font-size: 0.9rem; vertical-align: middle; }
+.score-badge { padding: 5px 10px; border-radius: 8px; font-weight: 700; font-size: 0.8rem; display: inline-block; text-align: center; min-width: 45px; }
+
+.score-BSB { background: #dcfce7; color: #16a34a; }
+.score-BSH { background: #e0f2fe; color: #0284c7; }
+.score-MB { background: #fef08a; color: #ca8a04; }
+.score-BB { background: #fee2e2; color: #dc2626; }
+
+.action-buttons-group { display: flex; gap: 8px; justify-content: center; }
+.btn-sm { padding: 8px 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: white; font-size: 0.8rem; transition: 0.2s; display: flex; align-items: center; gap: 5px; }
+.btn-wa { background: #25D366; } .btn-wa:hover { background: #128C7E; transform: translateY(-2px); }
+.btn-print { background: var(--blue); } .btn-print:hover { background: #0098b8; transform: translateY(-2px); }
+
+/* --- PENGATURAN SISTEM --- */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+.setting-card { background: var(--white); padding: 30px; border-radius: var(--radius); box-shadow: var(--shadow); }
+.setting-card h3 { font-size: 1.2rem; color: var(--text-dark); margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid var(--bg-main); display: flex; align-items: center; gap: 10px; }
+.setting-card h3 i { color: var(--primary); }
+.setting-card .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+
+.guru-list-ui { list-style: none; margin-top: 15px; display: flex; flex-direction: column; gap: 8px; }
+.guru-list-ui li { display: flex; justify-content: space-between; align-items: center; background: #eef2ff; padding: 8px 15px; border-radius: 8px; font-size: 0.9rem; font-weight: 600; color: var(--primary); border: 1px solid #d0d7f9; }
+.btn-delete-guru { background: transparent; border: none; color: var(--red); cursor: pointer; font-size: 1rem; transition: 0.3s; }
+.btn-delete-guru:hover { transform: scale(1.2); }
+
+/* --- MODAL (POP-UP) --- */
+.modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(5px); z-index: 100; justify-content: center; align-items: center; }
+.modal-box { background: var(--white); padding: 30px; border-radius: var(--radius); width: 400px; box-shadow: 0 20px 40px rgba(0,0,0,0.2); animation: slideDown 0.3s ease; }
+
+@keyframes slideDown { 
+    from { transform: translateY(-50px); opacity: 0; } 
+    to { transform: translateY(0); opacity: 1; } 
+}
+
+.modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.close-modal { font-size: 1.5rem; cursor: pointer; color: var(--text-gray); transition: 0.3s; }
+.close-modal:hover { color: var(--red); }
+.form-group { margin-bottom: 15px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 8px; font-size: 0.9rem; }
+.form-group input, .form-group select { width: 100%; padding: 12px; border: 1px solid #e0e5f2; border-radius: 10px; outline: none; font-family: 'Quicksand'; }
+
+/* ==========================================================
+   LAYAR LOGIN (AUTHENTICATION UI)
+========================================================== */
+.login-overlay { 
+    position: fixed; 
+    top: 0; left: 0; width: 100%; height: 100%; 
+    background: url('https://images.unsplash.com/photo-1503454537195-1dcabb73ffb9?auto=format&fit=crop&w=1920&q=80') center/cover; 
+    z-index: 9999; 
+    display: flex; justify-content: center; align-items: center; 
+}
+.login-overlay::before {
+    content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(43, 54, 116, 0.95);
+    backdrop-filter: blur(8px);
+}
+.login-box { 
+    position: relative;
+    background: var(--white); 
+    padding: 40px; 
+    border-radius: 25px; 
+    width: 400px; 
+    box-shadow: 0 25px 50px rgba(0,0,0,0.3); 
+    z-index: 10000;
+    animation: popIn 0.5s ease forwards;
+}
+
+.back-to-login { 
+    text-decoration: none; 
+    font-size: 0.85rem; 
+}
+.back-to-login:hover { 
+    text-decoration: underline; 
+}
+
+/* ==========================================================
+   SIHIR CETAK PDF (MEDIA PRINT)
+========================================================== */
+#print-area { display: none; }
+
+@media print {
+    #main-app { display: none !important; }
+    
+    #print-area { 
+        display: block !important; 
+        position: absolute; 
+        top: 0; 
+        left: 0; 
+        width: 100%; 
+        background: white; 
+        color: black; 
+        padding: 20px;
+        font-family: 'Times New Roman', Times, serif;
+    }
+    
+    .print-kop { text-align: center; }
+    .print-kop h1 { font-size: 24pt; margin-bottom: 5px; text-transform: uppercase; font-weight: bold; }
+    .print-kop p { font-size: 14pt; font-style: italic; margin-bottom: 10px; }
+    
+    .print-identitas { margin-bottom: 20px; font-size: 12pt; width: 100%; }
+    .print-identitas td { padding: 5px 0; }
+    
+    .print-tabel-nilai { width: 100%; border-collapse: collapse; margin-bottom: 20px; font-size: 12pt; }
+    .print-tabel-nilai th, .print-tabel-nilai td { border: 1px solid black; padding: 10px; }
+    .print-tabel-nilai th { background-color: #f0f0f0 !important; -webkit-print-color-adjust: exact; text-align: left; }
+    .print-tabel-nilai td:nth-child(1), .print-tabel-nilai td:nth-child(3) { text-align: center; }
+    
+    .print-ttd { display: flex; justify-content: space-between; margin-top: 60px; font-size: 12pt; padding: 0 40px; }
+}
+/* ==========================================================
+   AUTH POPUP MODALS (Register & Lupa Password)
+========================================================== */
+.auth-modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(10, 15, 50, 0.65);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 99999;
+    justify-content: center;
+    align-items: center;
+    animation: fadeInOverlay 0.25s ease;
+}
+.auth-modal-overlay.show {
+    display: flex;
+}
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.auth-modal-box {
+    background: var(--white);
+    border-radius: 24px;
+    width: 420px;
+    max-width: 95vw;
+    box-shadow: 0 30px 70px rgba(0,0,0,0.35);
+    overflow: hidden;
+    animation: modalSlideUp 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+}
+
+@keyframes modalSlideUp {
+    from { transform: translateY(60px) scale(0.95); opacity: 0; }
+    to   { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+/* Header berwarna di modal */
+.auth-modal-header {
+    position: relative;
+    padding: 30px 30px 25px;
+    text-align: center;
+    color: white;
+}
+.auth-header-green { background: linear-gradient(135deg, #05CD99, #00b5d8); }
+.auth-header-red   { background: linear-gradient(135deg, #EE5D50, #FF9F1C); }
+
+.auth-modal-icon {
+    width: 60px; height: 60px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem;
+    margin: 0 auto 12px;
+    backdrop-filter: blur(5px);
+}
+
+.auth-modal-header h2 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 4px;
+    color: white;
+}
+.auth-modal-header p {
+    font-size: 0.85rem;
+    opacity: 0.85;
+}
+
+/* Tombol close (X) pojok kanan atas */
+.auth-modal-close {
+    position: absolute;
+    top: 14px; right: 14px;
+    background: rgba(255,255,255,0.2);
+    border: none;
+    color: white;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s, transform 0.2s;
+}
+.auth-modal-close:hover {
+    background: rgba(255,255,255,0.35);
+    transform: rotate(90deg);
+}
+
+/* Body/konten form */
+.auth-modal-body {
+    padding: 28px 30px;
+}
+
+.auth-form-group {
+    margin-bottom: 16px;
+}
+.auth-form-group label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-dark);
+    margin-bottom: 7px;
+}
+.auth-form-group label i {
+    margin-right: 5px;
+    color: var(--primary);
+}
+.auth-form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #e0e5f2;
+    border-radius: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--text-dark);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafbff;
+}
+.auth-form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(67, 24, 255, 0.1);
+    background: white;
+}
+
+/* Input password + tombol show/hide */
+.input-pw-wrap {
+    position: relative;
+}
+.input-pw-wrap input {
+    padding-right: 48px;
+}
+.toggle-pw {
+    position: absolute;
+    right: 12px; top: 50%;
+    transform: translateY(-50%);
+    background: none; border: none;
+    color: var(--text-gray);
+    cursor: pointer;
+    font-size: 0.95rem;
+    padding: 4px;
+    transition: color 0.2s;
+}
+.toggle-pw:hover { color: var(--primary); }
+
+/* Tombol aksi utama di modal */
+.auth-btn {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Quicksand', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: white;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    gap: 8px;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+    margin-top: 6px;
+}
+.auth-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+.auth-btn:disabled {
+    opacity: 0.6; cursor: not-allowed;
+}
+.auth-btn-green  { background: linear-gradient(135deg, #05CD99, #00b5d8); }
+.auth-btn-orange { background: linear-gradient(135deg, #FF9F1C, #EE5D50); }
+
+/* Feedback pesan sukses/error */
+.auth-feedback {
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+}
+.auth-feedback.success {
+    background: #d1fae5; color: #065f46;
+    border: 1px solid #6ee7b7;
+}
+.auth-feedback.error {
+    background: #fee2e2; color: #991b1b;
+    border: 1px solid #fca5a5;
+}
+
+/* Hint info box */
+.auth-hint {
+    background: #eef2ff;
+    color: #4318FF;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    margin-bottom: 16px;
+    display: flex; gap: 8px; align-items: flex-start;
+    line-height: 1.5;
+}
+.auth-hint i { margin-top: 2px; flex-shrink: 0; }
+
+/* Ikon sukses besar */
+.auth-success-icon {
+    font-size: 3.5rem;
+    color: var(--green);
+    margin-bottom: 15px;
+    animation: popIn 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Link switch antar panel */
+.auth-switch-text {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-gray);
+}
+.auth-switch-text a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+.auth-switch-text a:hover { text-decoration: underline; }
+
+/* Loading spinner di dalam tombol */
+.btn-spinner {
+    width: 18px; height: 18px;
+    border: 3px solid rgba(255,255,255,0.35);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+}
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+</style>
+</head>
+<body>
+
+    <div id="login-screen" class="login-overlay">
+        
+        <div class="login-box" id="panel-login">
+            <div class="brand" style="margin-bottom: 20px; padding: 20px;">
+                <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h2 id="login-nama-tk">TK Islam Al Kartiyah</h2>
+                <span class="brand-badge">PORTAL GURU</span>
+            </div>
+            <form id="form-login">
+                <div class="form-group">
+                    <label><i class="fa-solid fa-envelope"></i> Email</label>
+                    <input type="email" id="login-username" required placeholder="guru@email.com">
+                </div>
+                <div class="form-group">
+                    <label><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="login-password" required placeholder="Password">
+                </div>
+                <button type="submit" class="btn-action" style="width: 100%; justify-content: center; font-size: 1.1rem; padding: 15px;">Login ke Sistem</button>
+            </form>
+            <div style="text-align: center; margin-top: 15px; font-size: 0.85rem;">
+                <a href="#" id="link-forgot" style="color: var(--red); font-weight: 600;">Lupa Password?</a>
+                <p style="margin-top: 10px; font-weight: 600;">Belum punya akun? <a href="#" id="link-daftar" style="color: var(--primary);">Buat Akun Baru</a></p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- POPUP MODAL: BUAT AKUN BARU -->
+    <div id="modal-register" class="auth-modal-overlay">
+        <div class="auth-modal-box">
+            <div class="auth-modal-header auth-header-green">
+                <div class="auth-modal-icon"><i class="fa-solid fa-user-plus"></i></div>
+                <h2>Buat Akun Guru</h2>
+                <p>Daftar untuk mengakses SIAKAD</p>
+                <button class="auth-modal-close" id="close-modal-register"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="auth-modal-body">
+                <form id="form-register">
+                    <div class="auth-form-group">
+                        <label><i class="fa-solid fa-user"></i> Nama Lengkap</label>
+                        <input type="text" id="reg-username" required placeholder="Contoh: Ibu Ratna">
+                    </div>
+                    <div class="auth-form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Aktif</label>
+                        <input type="email" id="reg-email" required placeholder="guru@email.com">
+                    </div>
+                    <div class="auth-form-group">
+                        <label><i class="fa-solid fa-lock"></i> Buat Password</label>
+                        <div class="input-pw-wrap">
+                            <input type="password" id="reg-password" required placeholder="Minimal 6 karakter">
+                            <button type="button" class="toggle-pw" data-target="reg-password"><i class="fa-solid fa-eye"></i></button>
+                        </div>
+                    </div>
+                    <div id="reg-feedback" class="auth-feedback" style="display:none;"></div>
+                    <button type="submit" id="btn-submit-register" class="auth-btn auth-btn-green">
+                        <i class="fa-solid fa-user-plus"></i> <span>Daftar Sekarang</span>
+                    </button>
+                </form>
+                <p class="auth-switch-text">Sudah punya akun? <a href="#" id="link-switch-to-login-from-reg">Login di sini</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- POPUP MODAL: LUPA PASSWORD -->
+    <div id="modal-forgot" class="auth-modal-overlay">
+        <div class="auth-modal-box">
+            <div class="auth-modal-header auth-header-red">
+                <div class="auth-modal-icon"><i class="fa-solid fa-key"></i></div>
+                <h2>Reset Password</h2>
+                <p>Link reset dikirim ke email Anda</p>
+                <button class="auth-modal-close" id="close-modal-forgot"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="auth-modal-body">
+                <div id="forgot-state-input">
+                    <p class="auth-hint"><i class="fa-solid fa-circle-info"></i> Masukkan email terdaftar. Firebase akan mengirim link untuk membuat password baru.</p>
+                    <div class="auth-form-group">
+                        <label><i class="fa-solid fa-envelope"></i> Email Terdaftar</label>
+                        <input type="email" id="forgot-email" placeholder="guru@email.com">
+                    </div>
+                    <div id="forgot-feedback" class="auth-feedback" style="display:none;"></div>
+                    <button type="button" id="btn-kirim-reset" class="auth-btn auth-btn-orange">
+                        <i class="fa-solid fa-paper-plane"></i> <span>Kirim Link Reset</span>
+                    </button>
+                </div>
+                <div id="forgot-state-success" style="display:none; text-align:center; padding: 10px 0;">
+                    <div class="auth-success-icon"><i class="fa-solid fa-circle-check"></i></div>
+                    <h3 style="color: var(--text-dark); margin-bottom: 10px;">Email Terkirim!</h3>
+                    <p style="color: var(--text-gray); font-size: 0.9rem; line-height: 1.6;">Cek inbox atau folder <strong>Spam</strong> email Anda, lalu klik link untuk reset password.</p>
+                    <button type="button" id="btn-tutup-forgot-success" class="auth-btn auth-btn-green" style="margin-top: 20px;">
+                        <i class="fa-solid fa-arrow-left"></i> Kembali ke Login
+                    </button>
+                </div>
+                <p class="auth-switch-text" id="forgot-back-link">Ingat password? <a href="#" id="link-switch-to-login-from-forgot">Login di sini</a></p>
+            </div>
+        </div>
+    </div>
+
+    <div class="app-container" id="main-app" style="display:none;">
+        <nav class="sidebar">
+            <div class="brand">
+                <div class="brand-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                <h2 id="brand-nama-sekolah">TK Islam Al Kartiyah</h2>
+                <span class="brand-badge">SIAKAD PAUD</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="active" data-target="view-dashboard"><i class="fa-solid fa-house"></i> <span>Dashboard Analytics</span></li>
+                <li data-target="view-siswa"><i class="fa-solid fa-face-smile-beam"></i> <span>Data & Portofolio</span></li>
+                <li data-target="view-input"><i class="fa-solid fa-clipboard-list"></i> <span>Input Perkembangan</span></li>
+                <li data-target="view-raport"><i class="fa-solid fa-book-open"></i> <span>Rekap & Kirim Raport</span></li>
+                <li data-target="view-pengaturan"><i class="fa-solid fa-gear"></i> <span>Pengaturan Sistem</span></li>
+                <li id="btn-logout" class="menu-logout"><i class="fa-solid fa-right-from-bracket"></i> <span>Keluar Sistem</span></li>
+            </ul>
+        </nav>
+
+        <main class="workspace">
+            <header class="topbar">
+                <div class="page-title-header">
+                    <h1 id="current-page-title">Dashboard Analytics</h1>
+                    <p class="date-today">Tahun Ajaran <span id="header-ta">-</span> - Semester <span id="header-smt">-</span></p>
+                </div>
+                
+                <div class="profile-widget" id="profile-widget-btn" style="position: relative;">
+                    <div class="avatar-container" id="btn-edit-avatar" title="Klik untuk ganti foto Anda">
+                        <img src="https://ui-avatars.com/api/?name=User&background=FF9F1C&color=fff" alt="Guru" id="topbar-avatar">
+                        <div class="edit-avatar-icon"><i class="fa-solid fa-pen"></i></div>
+                        <input type="file" id="input-foto-profil" accept="image/*" style="display: none;">
+                    </div>
+
+                    <div class="profile-name">
+                        <strong id="topbar-name">-</strong>
+                        <span id="topbar-role">Guru Pengajar</span>
+                    </div>
+                    <i class="fa-solid fa-chevron-down toggle-dropdown" style="color: var(--text-gray); margin-left: 5px; cursor: pointer;"></i>
+                    
+                    <div id="profile-dropdown" class="profile-dropdown">
+                        <div id="btn-logout-top" class="dropdown-item">
+                            <i class="fa-solid fa-right-from-bracket"></i> Keluar (Logout)
+                        </div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <section id="view-dashboard" class="view-panel active">
+                    <div class="widget-grid">
+                        <div class="widget color-blue"><div class="widget-icon"><i class="fa-solid fa-users"></i></div><div class="widget-data"><h3>Total Murid</h3><h2 id="dash-total-murid">0</h2></div></div>
+                        <div class="widget color-green"><div class="widget-icon"><i class="fa-solid fa-check-to-slot"></i></div><div class="widget-data"><h3>Penilaian Tersimpan</h3><h2 id="dash-dinilai">0</h2></div></div>
+                        <div class="widget color-orange"><div class="widget-icon"><i class="fa-solid fa-chalkboard-user"></i></div><div class="widget-data"><h3>Total Guru Akun</h3><h2 id="dash-total-guru">0</h2></div></div>
+                    </div>
+                    <div class="chart-wrapper">
+                        <div class="chart-card"><h3><i class="fa-solid fa-chart-pie"></i> Distribusi Nilai Seluruh Aspek</h3><div class="canvas-container"><canvas id="nilaiChart"></canvas></div></div>
+                        <div class="chart-card dashboard-illustration"><div class="illus-text" style="color:white;"><h2>Pantau Perkembangan Anak Secara Real-Time</h2><p style="margin-top: 10px; opacity: 0.9; line-height: 1.6;">Grafik di samping merangkum persentase dari seluruh penilaian yang telah diinput.</p></div></div>
+                    </div>
+                </section>
+
+                <section id="view-siswa" class="view-panel">
+                    <div class="action-bar"><input type="text" id="search-siswa" class="input-search" placeholder="Cari nama anak..."><button class="btn-action" id="btn-buka-modal"><i class="fa-solid fa-plus"></i> Tambah Murid</button></div>
+                    <div class="student-cards-container" id="student-grid"></div>
+                </section>
+
+                <section id="view-input" class="view-panel">
+                    <div class="split-layout">
+                        <div class="split-left"><h3>Pilih Anak</h3><div id="select-student-list"></div></div>
+                        <div class="split-right" id="form-penilaian-area" style="display: none;"><h3 id="penilaian-nama-anak">Menilai: -</h3><form id="form-nilai"><input type="hidden" id="nilai-id-siswa"><div class="form-grid"><div class="form-section"><h4>1. Agama & Moral</h4><p class="indicator" id="ind-text-agama">-</p><div class="radio-group"><label><input type="radio" name="agama" value="BB" required> BB</label><label><input type="radio" name="agama" value="MB"> MB</label><label><input type="radio" name="agama" value="BSH"> BSH</label><label><input type="radio" name="agama" value="BSB"> BSB</label></div></div><div class="form-section"><h4>2. Motorik Kasar</h4><p class="indicator" id="ind-text-motk">-</p><div class="radio-group"><label><input type="radio" name="motorik_kasar" value="BB" required> BB</label><label><input type="radio" name="motorik_kasar" value="MB"> MB</label><label><input type="radio" name="motorik_kasar" value="BSH"> BSH</label><label><input type="radio" name="motorik_kasar" value="BSB"> BSB</label></div></div><div class="form-section"><h4>3. Motorik Halus</h4><p class="indicator" id="ind-text-moth">-</p><div class="radio-group"><label><input type="radio" name="motorik_halus" value="BB" required> BB</label><label><input type="radio" name="motorik_halus" value="MB"> MB</label><label><input type="radio" name="motorik_halus" value="BSH"> BSH</label><label><input type="radio" name="motorik_halus" value="BSB"> BSB</label></div></div><div class="form-section"><h4>4. Kognitif</h4><p class="indicator" id="ind-text-kog">-</p><div class="radio-group"><label><input type="radio" name="kognitif" value="BB" required> BB</label><label><input type="radio" name="kognitif" value="MB"> MB</label><label><input type="radio" name="kognitif" value="BSH"> BSH</label><label><input type="radio" name="kognitif" value="BSB"> BSB</label></div></div><div class="form-section"><h4>5. Bahasa</h4><p class="indicator" id="ind-text-bhs">-</p><div class="radio-group"><label><input type="radio" name="bahasa" value="BB" required> BB</label><label><input type="radio" name="bahasa" value="MB"> MB</label><label><input type="radio" name="bahasa" value="BSH"> BSH</label><label><input type="radio" name="bahasa" value="BSB"> BSB</label></div></div><div class="form-section"><h4>6. Sosial Emosional</h4><p class="indicator" id="ind-text-sos">-</p><div class="radio-group"><label><input type="radio" name="sosial" value="BB" required> BB</label><label><input type="radio" name="sosial" value="MB"> MB</label><label><input type="radio" name="sosial" value="BSH"> BSH</label><label><input type="radio" name="sosial" value="BSB"> BSB</label></div></div></div><div class="form-section" style="margin-top: 20px;"><h4>Catatan Guru</h4><textarea id="catatan-guru" rows="3" placeholder="Catatan khusus hari ini..."></textarea></div><button type="submit" class="btn-action" style="width: 100%; justify-content: center;"><i class="fa-solid fa-save"></i> Simpan Penilaian</button></form></div>
+                    </div>
+                </section>
+
+                <section id="view-raport" class="view-panel">
+                    <div class="raport-container">
+                        <h3><i class="fa-solid fa-file-invoice"></i> Rekap Nilai & Laporan</h3>
+                        <div class="table-responsive"><table class="modern-table"><thead><tr><th>Nama Anak</th><th>Agama</th><th>M.Kasar</th><th>M.Halus</th><th>Kognitif</th><th>Bahasa</th><th>Sosial</th><th>Tanggal</th><th style="text-align: center;">Aksi</th></tr></thead><tbody id="tbody-raport"></tbody></table></div>
+                    </div>
+                </section>
+
+                <section id="view-pengaturan" class="view-panel">
+                    <form id="form-pengaturan">
+                        <div class="settings-grid">
+                            <div class="setting-card"><h3><i class="fa-solid fa-school"></i> Profil Sekolah</h3><div class="form-group"><label>Nama TK</label><input type="text" id="set-nama-tk" required></div><div class="form-group"><label>Slogan</label><input type="text" id="set-slogan"></div><div class="form-group"><label>Nama Kepala Sekolah</label><input type="text" id="set-kepsek" required></div></div>
+                            <div class="setting-card"><h3><i class="fa-solid fa-calendar-days"></i> Manajemen</h3><div class="form-grid" style="gap: 10px;"><div class="form-group"><label>Tahun Ajaran</label><select id="set-ta"><option value="2025/2026">2025/2026</option><option value="2026/2027">2026/2027</option></select></div><div class="form-group"><label>Semester</label><select id="set-smt"><option value="Ganjil">Semester Ganjil</option><option value="Genap">Semester Genap</option></select></div></div><div class="form-group" style="margin-top: 15px;"><label>Akun Guru Terdaftar</label><ul id="list-guru-settings" class="guru-list-ui"></ul></div></div>
+                            <div class="setting-card" style="grid-column: 1 / -1;"><h3><i class="fa-solid fa-pen-ruler"></i> Indikator Penilaian</h3><div class="form-grid"><div class="form-group"><label>Agama</label><input type="text" id="set-ind-agama"></div><div class="form-group"><label>Motorik Kasar</label><input type="text" id="set-ind-motk"></div><div class="form-group"><label>Motorik Halus</label><input type="text" id="set-ind-moth"></div><div class="form-group"><label>Kognitif</label><input type="text" id="set-ind-kog"></div><div class="form-group"><label>Bahasa</label><input type="text" id="set-ind-bhs"></div><div class="form-group"><label>Sosial</label><input type="text" id="set-ind-sos"></div></div><div style="text-align: right; margin-top: 20px;"><button type="submit" class="btn-action"><i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan</button></div></div>
+                            <div class="setting-card" style="grid-column: 1 / -1; border-left: 5px solid var(--red);"><h3><i class="fa-solid fa-database"></i> Backup, Restore & Reset Data</h3><div style="display: flex; gap: 15px; flex-wrap: wrap;"><button type="button" class="btn-action" id="btn-export" style="background-color: var(--green);"><i class="fa-solid fa-download"></i> Backup Data (JSON)</button><input type="file" id="input-import" accept=".json" style="display: none;"><button type="button" class="btn-action" id="btn-import" style="background-color: var(--primary);"><i class="fa-solid fa-upload"></i> Restore Data</button><button type="button" class="btn-action" id="btn-reset" style="background-color: var(--red); margin-left: auto;"><i class="fa-solid fa-triangle-exclamation"></i> Factory Reset</button></div></div>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <div class="modal-overlay" id="modal-tambah"><div class="modal-box"><div class="modal-header"><h2>Tambah Murid Baru</h2><i class="fa-solid fa-xmark close-modal" id="btn-tutup-modal"></i></div><form id="form-tambah-murid"><div class="form-group"><label>Nama Lengkap</label><input type="text" id="input-nama-murid" required></div><div class="form-grid" style="gap:10px;"><div class="form-group"><label>Kelas</label><select id="input-kelas-murid" required><option value="Playgroup">Playgroup</option><option value="TK A">TK A</option><option value="TK B">TK B</option></select></div><div class="form-group"><label>Gender</label><select id="input-gender-murid" required><option value="L">L</option><option value="P">P</option></select></div></div><div class="form-group"><label><i class="fa-brands fa-whatsapp" style="color:#25D366;"></i> No. WhatsApp Ortu</label><input type="tel" id="input-wa-murid" required placeholder="628xxx" pattern="^62[0-9]{8,13}$"></div><button type="submit" class="btn-action" style="width: 100%; justify-content: center; margin-top: 10px;">Simpan Data</button></form></div></div>
+    <div class="modal-overlay" id="modal-portofolio"><div class="modal-box" style="width: 600px;"><div class="modal-header"><h2>Portofolio Karya</h2><i class="fa-solid fa-xmark close-modal" onclick="document.getElementById('modal-portofolio').style.display='none'"></i></div><h3 id="porto-nama-anak" style="margin-bottom: 15px; color: var(--primary);">Nama Anak</h3><div style="background: var(--bg-main); padding: 15px; border-radius: 10px; margin-bottom: 20px; text-align: center;"><input type="file" id="input-foto-porto" accept="image/*" style="display: none;"><button class="btn-action" onclick="document.getElementById('input-foto-porto').click()"><i class="fa-solid fa-upload"></i> Upload Foto</button></div><div id="porto-gallery" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 15px; max-height: 300px; overflow-y: auto;"></div></div></div>
+    <div id="print-area"><div class="print-kop"><h1 id="print-nama-tk">-</h1><p id="print-slogan">-</p><hr style="border: 1.5px solid black; margin: 15px 0;"></div><h2 style="text-align: center; margin-bottom: 20px; text-decoration: underline;">LAPORAN PERKEMBANGAN ANAK</h2><table class="print-identitas"><tr><td width="150">Nama Anak</td><td width="10">:</td><td id="print-nama-anak" style="font-weight: bold;">-</td></tr><tr><td>Tahun Ajaran</td><td>:</td><td id="print-ta">-</td></tr><tr><td>Tanggal</td><td>:</td><td id="print-tgl">-</td></tr></table><table class="print-tabel-nilai"><thead><tr><th>No</th><th>Aspek</th><th>Capaian Nilai</th></tr></thead><tbody><tr><td>1</td><td>Agama</td><td id="p-agama"></td></tr><tr><td>2</td><td>Mot. Kasar</td><td id="p-motk"></td></tr><tr><td>3</td><td>Mot. Halus</td><td id="p-moth"></td></tr><tr><td>4</td><td>Kognitif</td><td id="p-kog"></td></tr><tr><td>5</td><td>Bahasa</td><td id="p-bhs"></td></tr><tr><td>6</td><td>Sosial</td><td id="p-sos"></td></tr></tbody></table><div style="margin-top: 20px; border: 1px solid black; padding: 15px; min-height: 80px;"><strong>Catatan Guru:</strong><br><span id="p-catatan">-</span></div><div class="print-ttd"><div style="text-align: center;"><p>Mengetahui,</p><p>Kepala Sekolah</p><br><br><br><strong id="print-kepsek" style="text-decoration: underline;">-</strong></div><div style="text-align: center;"><p>Guru Kelas</p><br><br><br><strong id="print-guru" style="text-decoration: underline;">-</strong></div></div></div>
+
+    <!-- Firebase script dimuat sebagai ES Module -->
+    <script type="module">
+// ===================================================================
+// SIAKAD TK - FIREBASE EDITION
+// Migrasi dari: Python Flask + localStorage
+// Menjadi: Firebase Authentication + Cloud Firestore
+// ===================================================================
+
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
+import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    sendPasswordResetEmail,
+    onAuthStateChanged,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-auth.js";
+import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    onSnapshot,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
+
+// ===================================================================
+// KONFIGURASI FIREBASE (Ganti dengan config Anda)
+// ===================================================================
+const firebaseConfig = {
+    apiKey: "AIzaSyAvyAnJqMVqnaIJMpK394W_UNpzdA_hVOY",
+    authDomain: "siakad-d7195.firebaseapp.com",
+    projectId: "siakad-d7195",
+    storageBucket: "siakad-d7195.firebasestorage.app",
+    messagingSenderId: "890196404509",
+    appId: "1:890196404509:web:7e76141c8ca7c25e1299f4",
+    measurementId: "G-27Z5E382B4"
+};
+
+const firebaseApp = initializeApp(firebaseConfig);
+const analytics = getAnalytics(firebaseApp);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+
+// ===================================================================
+// STATE GLOBAL APLIKASI
+// ===================================================================
+let dbSiswa = [];
+let dbNilai = [];
+let dbSettings = {};
+let myChart = null;
+let currentUser = null; // Firebase user object
+let unsubscribeFirestore = null; // Untuk stop listener Firestore
+
+// --- JEMBATAN ANTAR-SCOPE ---
+// Fungsi render (renderKartuSiswa, renderTabelRaport, updateDashboard,
+// terapkanPengaturanKeUI) didefinisikan di dalam closure DOMContentLoaded
+// di bawah, sehingga TIDAK bisa dipanggil langsung dari startFirestoreListener
+// yang berada di scope global module. applyUIRef diisi (assign) dari dalam
+// closure tersebut setelah semua fungsi render terdefinisi, lalu dipanggil
+// dari listener Firestore lewat variabel ini.
+let applyUIRef = null;
+
+// --- PENJAGA SINKRONISASI ---
+// saveQueue mencegah dua proses simpan (setDoc) berjalan bersamaan/tumpang
+// tindih (race condition) saat ada beberapa aksi simpan beruntun dalam waktu
+// singkat. Deteksi "echo" dari penulisan sendiri ditangani lewat
+// docSnap.metadata.hasPendingWrites di dalam listener, bukan flag manual.
+let saveQueue = Promise.resolve();
+
+const defaultSettings = {
+    namaTk: 'TK Islam Al Kartiyah',
+    slogan: 'Cerdas, Ceria, Berakhlak Mulia',
+    kepsek: 'Ibu Juleha',
+    ta: '2025/2026',
+    smt: 'Genap',
+    ind: {
+        agama: 'Mampu berdoa sebelum dan sesudah kegiatan.',
+        motk: 'Mampu melompat seimbang dengan satu kaki.',
+        moth: 'Mampu menggunting pola lengkung dengan rapi.',
+        kog: 'Mampu mengurutkan angka 1-10 dan mengenal warna.',
+        bhs: 'Mampu menceritakan kembali pengalaman sederhana.',
+        sos: 'Mampu berbagi mainan dan antre dengan tertib.'
+    }
+};
+
+// ===================================================================
+// FUNGSI DATABASE FIRESTORE
+// ===================================================================
+
+/**
+ * Mulai mendengarkan perubahan data dari Firestore secara real-time.
+ * Dipanggil setelah user berhasil login.
+ * Data disimpan di 1 dokumen: /siakad/main
+ */
+function startFirestoreListener() {
+    // Hentikan listener lama jika ada
+    if (unsubscribeFirestore) unsubscribeFirestore();
+
+    const docRef = doc(db, 'siakad', 'main');
+
+    unsubscribeFirestore = onSnapshot(docRef, { includeMetadataChanges: true }, (docSnap) => {
+        // PENJAGA: docSnap.metadata.hasPendingWrites bernilai true selama
+        // perubahan lokal belum terkonfirmasi server. Snapshot dengan status ini
+        // adalah "echo" dari penulisan kita sendiri yang belum final — aman dilewati
+        // karena dbSiswa/dbNilai lokal sudah berisi versi terbaru.
+        // (Catatan: ini SATU-SATUNYA penjagaan yang dipakai. Penjagaan berbasis
+        // flag isSaving sengaja tidak dipakai lagi karena dapat menahan snapshot
+        // valid lain selama proses setDoc berlangsung, menyebabkan data baru/lama
+        // gagal tampil sampai ada aksi simpan lain yang memicu ulang listener.)
+        if (docSnap.metadata && docSnap.metadata.hasPendingWrites) return;
+
+        if (docSnap.exists()) {
+            const data = docSnap.data();
+            dbSiswa = data.siswa || [];
+            dbNilai = data.nilai || [];
+            // Merge dengan defaultSettings agar field baru tidak hilang,
+            // tapi data dari Firestore tetap prioritas (tidak ditimpa default)
+            dbSettings = Object.assign({}, defaultSettings, data.settings || {});
+            if (data.settings && data.settings.ind) {
+                dbSettings.ind = Object.assign({}, defaultSettings.ind, data.settings.ind);
+            }
+        } else {
+            // Dokumen belum ada → buat dengan data default (hanya sekali)
+            dbSiswa = [];
+            dbNilai = [];
+            dbSettings = JSON.parse(JSON.stringify(defaultSettings));
+            saveToDatabase(); // Simpan default ke Firestore
+        }
+
+        // Pastikan DOM sudah siap DAN applyUIRef sudah terisi (diisi dari closure
+        // DOMContentLoaded di bawah) sebelum update UI. Tanpa pengecekan ini,
+        // pemanggilan langsung ke renderKartuSiswa/dkk dari sini akan gagal
+        // diam-diam karena fungsi tersebut tidak ada di scope ini.
+        const applyUI = () => {
+            if (typeof applyUIRef === 'function') {
+                applyUIRef();
+            } else {
+                // applyUIRef belum siap (DOM belum selesai load) — coba lagi sebentar
+                setTimeout(applyUI, 50);
+            }
+        };
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', applyUI, { once: true });
+        } else {
+            applyUI();
+        }
+    }, (error) => {
+        console.error("Firestore listener error:", error);
+        showToast("Gagal membaca data dari server.", "error");
+    });
+}
+
+/**
+ * Simpan semua data ke Firestore.
+ * Menggantikan fungsi fetch POST ke Flask.
+ */
+/**
+ * Simpan semua data ke Firestore.
+ * Menggantikan fungsi fetch POST ke Flask.
+ *
+ * PENTING: dibungkus lewat saveQueue agar pemanggilan beruntun (misal: tambah
+ * siswa lalu langsung upload foto) tidak saling menimpa. Setiap panggilan
+ * menunggu panggilan sebelumnya benar-benar selesai (termasuk konfirmasi server)
+ * sebelum menulis dokumen lagi.
+ */
+function saveToDatabase() {
+    // Tambahkan ke antrian: tunggu proses simpan sebelumnya selesai dulu,
+    // baru jalankan proses simpan ini. Ini mencegah dua setDoc() tumpang tindih
+    // saat ada beberapa aksi simpan beruntun dalam waktu singkat.
+    saveQueue = saveQueue.then(async () => {
+        try {
+            const docRef = doc(db, 'siakad', 'main');
+            await setDoc(docRef, {
+                siswa: dbSiswa,
+                nilai: dbNilai,
+                settings: dbSettings,
+                lastUpdated: serverTimestamp()
+            }, { merge: true });
+            updateDashboard();
+            terapkanPengaturanKeUI();
+        } catch (error) {
+            console.error("Gagal menyimpan ke Firestore:", error);
+            showToast("Gagal menyimpan data!", "error");
+        }
+    });
+    return saveQueue;
+}
+
+// ===================================================================
+// FIREBASE AUTH - LOGIN, REGISTER, LOGOUT, RESET PASSWORD
+// ===================================================================
+
+/**
+ * Pantau status login Firebase secara otomatis.
+ * Ini menggantikan cekSesiLogin() + sessionStorage.
+ */
+onAuthStateChanged(auth, (user) => {
+    const loginScreen = document.getElementById('login-screen');
+    const mainApp = document.getElementById('main-app');
+
+    if (user) {
+        // User sudah login
+        currentUser = user;
+        if (loginScreen) loginScreen.style.display = 'none';
+        if (mainApp) mainApp.style.display = 'flex';
+
+        // Update foto & nama di topbar dari Firebase
+        updateProfilHeader();
+
+        // Mulai dengarkan data Firestore
+        startFirestoreListener();
+    } else {
+        // User belum login / sudah logout
+        currentUser = null;
+        if (loginScreen) loginScreen.style.display = 'flex';
+        if (mainApp) mainApp.style.display = 'none';
+
+        // Hentikan listener Firestore agar hemat quota
+        if (unsubscribeFirestore) {
+            unsubscribeFirestore();
+            unsubscribeFirestore = null;
+        }
+
+        // Tampilkan nama TK di halaman login
+        const elNamaTk = document.getElementById('login-nama-tk');
+        if (elNamaTk) elNamaTk.innerText = dbSettings.namaTk || 'TK Islam Al Kartiyah';
+    }
+});
+
+// --- FORM LOGIN ---
+const formLogin = document.getElementById('form-login');
+if (formLogin) {
+    formLogin.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const email = document.getElementById('login-username').value.trim();
+        // Field username dipakai sebagai email. HTML label-nya tetap "Username"
+        const password = document.getElementById('login-password').value;
+
+        try {
+            await signInWithEmailAndPassword(auth, email, password);
+            // onAuthStateChanged otomatis handle UI setelah login sukses
+        } catch (error) {
+            let pesan = 'Login Gagal! Periksa email/password Anda.';
+            if (error.code === 'auth/user-not-found' || error.code === 'auth/wrong-password' || error.code === 'auth/invalid-credential') {
+                pesan = 'Akses Ditolak! Email tidak terdaftar atau Password salah.';
+            } else if (error.code === 'auth/invalid-email') {
+                pesan = 'Format email tidak valid!';
+            } else if (error.code === 'auth/too-many-requests') {
+                pesan = 'Terlalu banyak percobaan login. Coba lagi nanti.';
+            }
+            alert(pesan);
+        }
+    });
+}
+
+// --- FORM REGISTER (via popup modal) ---
+const formRegister = document.getElementById('form-register');
+if (formRegister) {
+    formRegister.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        const namaLengkap = document.getElementById('reg-username').value.trim();
+        const email = document.getElementById('reg-email').value.trim();
+        const password = document.getElementById('reg-password').value;
+
+        if (password.length < 6) {
+            showFeedback('reg-feedback', 'Password minimal 6 karakter!', 'error');
+            return;
+        }
+
+        setButtonLoading('btn-submit-register', true);
+        document.getElementById('reg-feedback').style.display = 'none';
+
+        try {
+            const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+            await updateProfile(userCredential.user, {
+                displayName: namaLengkap,
+                photoURL: `https://ui-avatars.com/api/?name=${encodeURIComponent(namaLengkap)}&background=4318FF&color=fff`
+            });
+            // Modal otomatis tertutup saat onAuthStateChanged mendeteksi login
+            closeAuthModal('modal-register');
+        } catch (error) {
+            let pesan = 'Gagal membuat akun. Coba lagi.';
+            if (error.code === 'auth/email-already-in-use') pesan = 'Email sudah terdaftar! Langsung login saja.';
+            else if (error.code === 'auth/invalid-email') pesan = 'Format email tidak valid!';
+            else if (error.code === 'auth/weak-password') pesan = 'Password terlalu lemah. Minimal 6 karakter.';
+            showFeedback('reg-feedback', pesan, 'error');
+            const btn = document.getElementById('btn-submit-register');
+            if (btn) { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-user-plus"></i> <span>Daftar Sekarang</span>'; }
+        }
+    });
+}
+
+// --- LUPA PASSWORD (via popup modal) ---
+const btnKirimReset = document.getElementById('btn-kirim-reset');
+if (btnKirimReset) {
+    btnKirimReset.addEventListener('click', async function () {
+        const emailReset = document.getElementById('forgot-email').value.trim();
+        const feedbackEl = document.getElementById('forgot-feedback');
+
+        if (!emailReset) {
+            showFeedback('forgot-feedback', 'Masukkan email terlebih dahulu!', 'error');
+            return;
+        }
+
+        this.disabled = true;
+        this.innerHTML = '<div class="btn-spinner"></div> <span>Mengirim...</span>';
+        if (feedbackEl) feedbackEl.style.display = 'none';
+
+        try {
+            await sendPasswordResetEmail(auth, emailReset);
+            // Tampilkan state sukses
+            document.getElementById('forgot-state-input').style.display = 'none';
+            document.getElementById('forgot-state-success').style.display = 'block';
+            document.getElementById('forgot-back-link').style.display = 'none';
+        } catch (error) {
+            let pesan = 'Gagal mengirim email reset.';
+            if (error.code === 'auth/user-not-found' || error.code === 'auth/invalid-credential') pesan = 'Email tidak terdaftar di sistem!';
+            else if (error.code === 'auth/invalid-email') pesan = 'Format email tidak valid!';
+            else if (error.code === 'auth/too-many-requests') pesan = 'Terlalu banyak permintaan. Coba lagi nanti.';
+            showFeedback('forgot-feedback', pesan, 'error');
+            this.disabled = false;
+            this.innerHTML = '<i class="fa-solid fa-paper-plane"></i> <span>Kirim Link Reset</span>';
+        }
+    });
+}
+
+// --- LOGOUT ---
+const btnLogoutTop = document.getElementById('btn-logout-top');
+if (btnLogoutTop) {
+    btnLogoutTop.addEventListener('click', async function () {
+        if (confirm('Apakah Anda yakin ingin keluar dari aplikasi SIAKAD?')) {
+            await signOut(auth);
+            // onAuthStateChanged otomatis handle UI kembali ke login
+        }
+    });
+}
+
+const btnLogoutSidebar = document.getElementById('btn-logout');
+if (btnLogoutSidebar) {
+    btnLogoutSidebar.addEventListener('click', async function () {
+        if (confirm('Apakah Anda yakin ingin keluar dari aplikasi SIAKAD?')) {
+            await signOut(auth);
+        }
+    });
+}
+
+// ===================================================================
+// POPUP MODAL HELPER
+// ===================================================================
+function openAuthModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) { modal.classList.add('show'); }
+}
+function closeAuthModal(id) {
+    const modal = document.getElementById(id);
+    if (modal) {
+        modal.classList.remove('show');
+        // Reset forgot modal ke state awal
+        if (id === 'modal-forgot') {
+            const stateInput = document.getElementById('forgot-state-input');
+            const stateSuccess = document.getElementById('forgot-state-success');
+            const backLink = document.getElementById('forgot-back-link');
+            const feedbackEl = document.getElementById('forgot-feedback');
+            const emailInput = document.getElementById('forgot-email');
+            if (stateInput) stateInput.style.display = 'block';
+            if (stateSuccess) stateSuccess.style.display = 'none';
+            if (backLink) backLink.style.display = 'block';
+            if (feedbackEl) { feedbackEl.style.display = 'none'; feedbackEl.className = 'auth-feedback'; }
+            if (emailInput) emailInput.value = '';
+        }
+        // Reset register modal
+        if (id === 'modal-register') {
+            const feedbackEl = document.getElementById('reg-feedback');
+            if (feedbackEl) { feedbackEl.style.display = 'none'; feedbackEl.className = 'auth-feedback'; }
+            const form = document.getElementById('form-register');
+            if (form) form.reset();
+        }
+    }
+}
+
+function showFeedback(elId, message, type) {
+    const el = document.getElementById(elId);
+    if (!el) return;
+    el.style.display = 'flex';
+    el.className = `auth-feedback ${type}`;
+    el.innerHTML = `<i class="fa-solid ${type === 'error' ? 'fa-circle-xmark' : 'fa-circle-check'}"></i> ${message}`;
+}
+
+function setButtonLoading(btnId, loading) {
+    const btn = document.getElementById(btnId);
+    if (!btn) return;
+    if (loading) {
+        btn.disabled = true;
+        btn.innerHTML = `<div class="btn-spinner"></div> <span>Memproses...</span>`;
+    } else {
+        btn.disabled = false;
+    }
+}
+
+// ===================================================================
+// NAVIGASI PANEL LOGIN → Popup Modal
+// ===================================================================
+document.addEventListener('DOMContentLoaded', () => {
+
+    // --- Buka/tutup modal Register ---
+    const linkDaftar = document.getElementById('link-daftar');
+    if (linkDaftar) {
+        linkDaftar.addEventListener('click', (e) => { e.preventDefault(); openAuthModal('modal-register'); });
+    }
+    const closeBtnReg = document.getElementById('close-modal-register');
+    if (closeBtnReg) {
+        closeBtnReg.addEventListener('click', () => closeAuthModal('modal-register'));
+    }
+    const linkSwitchToLoginFromReg = document.getElementById('link-switch-to-login-from-reg');
+    if (linkSwitchToLoginFromReg) {
+        linkSwitchToLoginFromReg.addEventListener('click', (e) => { e.preventDefault(); closeAuthModal('modal-register'); });
+    }
+
+    // --- Buka/tutup modal Forgot Password ---
+    const linkForgot = document.getElementById('link-forgot');
+    if (linkForgot) {
+        linkForgot.addEventListener('click', (e) => { e.preventDefault(); openAuthModal('modal-forgot'); });
+    }
+    const closeBtnForgot = document.getElementById('close-modal-forgot');
+    if (closeBtnForgot) {
+        closeBtnForgot.addEventListener('click', () => closeAuthModal('modal-forgot'));
+    }
+    const linkSwitchToLoginFromForgot = document.getElementById('link-switch-to-login-from-forgot');
+    if (linkSwitchToLoginFromForgot) {
+        linkSwitchToLoginFromForgot.addEventListener('click', (e) => { e.preventDefault(); closeAuthModal('modal-forgot'); });
+    }
+    const btnTutupForgotSuccess = document.getElementById('btn-tutup-forgot-success');
+    if (btnTutupForgotSuccess) {
+        btnTutupForgotSuccess.addEventListener('click', () => closeAuthModal('modal-forgot'));
+    }
+
+    // --- Tutup modal jika klik area gelap (overlay) ---
+    document.getElementById('modal-register')?.addEventListener('click', function(e) {
+        if (e.target === this) closeAuthModal('modal-register');
+    });
+    document.getElementById('modal-forgot')?.addEventListener('click', function(e) {
+        if (e.target === this) closeAuthModal('modal-forgot');
+    });
+
+    // --- Toggle show/hide password ---
+    document.querySelectorAll('.toggle-pw').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const targetId = this.getAttribute('data-target');
+            const input = document.getElementById(targetId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            this.innerHTML = isHidden ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+        });
+    });
+
+    // ===================================================================
+    // PROFILE HEADER & DROPDOWN
+    // ===================================================================
+    const toggleDropdownIcon = document.querySelector('.toggle-dropdown');
+    const profileDropdown = document.getElementById('profile-dropdown');
+
+    if (profileDropdown && toggleDropdownIcon) {
+        toggleDropdownIcon.addEventListener('click', function (e) {
+            e.stopPropagation();
+            profileDropdown.classList.toggle('show');
+        });
+        document.addEventListener('click', function (e) {
+            if (!profileDropdown.contains(e.target) && !toggleDropdownIcon.contains(e.target)) {
+                profileDropdown.classList.remove('show');
+            }
+        });
+    }
+
+    // ===================================================================
+    // EDIT FOTO PROFIL (Disimpan di Firebase Auth photoURL)
+    // ===================================================================
+    const btnEditAvatar = document.getElementById('btn-edit-avatar');
+    const inputFotoProfil = document.getElementById('input-foto-profil');
+
+    if (btnEditAvatar && inputFotoProfil) {
+        btnEditAvatar.addEventListener('click', function () {
+            inputFotoProfil.click();
+        });
+
+        inputFotoProfil.addEventListener('change', function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 500000) {
+                alert('Ukuran foto maksimal 500KB!');
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = async function (event) {
+                const base64 = event.target.result;
+                // Simpan sebagai photoURL di Firebase Auth
+                if (auth.currentUser) {
+                    try {
+                        await updateProfile(auth.currentUser, { photoURL: base64 });
+                        const imgEl = document.getElementById('topbar-avatar');
+                        if (imgEl) imgEl.src = base64;
+                        showToast('Foto profil berhasil diperbarui!');
+                    } catch (err) {
+                        console.error(err);
+                        showToast('Gagal menyimpan foto profil.', 'error');
+                    }
+                }
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    // ===================================================================
+    // NAVIGASI MENU UTAMA
+    // ===================================================================
+    const menuItems = document.querySelectorAll('.nav-menu li[data-target]');
+    const viewPanels = document.querySelectorAll('.view-panel');
+    const headerTitle = document.getElementById('current-page-title');
+
+    menuItems.forEach(menu => {
+        menu.addEventListener('click', function () {
+            menuItems.forEach(m => m.classList.remove('active'));
+            viewPanels.forEach(p => p.classList.remove('active'));
+            this.classList.add('active');
+            const target = this.getAttribute('data-target');
+            if (document.getElementById(target)) document.getElementById(target).classList.add('active');
+            if (headerTitle) headerTitle.innerText = this.querySelector('span').innerText;
+            if (target === 'view-input') renderListSiswaUntukInput();
+            if (target === 'view-dashboard') updateDashboard();
+        });
+    });
+
+    // ===================================================================
+    // CHART DASHBOARD
+    // ===================================================================
+    function renderChart() {
+        const canvas = document.getElementById('nilaiChart');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        let counts = { BSB: 0, BSH: 0, MB: 0, BB: 0 };
+        for (let n of dbNilai) {
+            counts[n.agama]++; counts[n.motorikKasar]++; counts[n.motorikHalus]++;
+            counts[n.kognitif]++; counts[n.bahasa]++; counts[n.sosial]++;
+        }
+        if (myChart) myChart.destroy();
+        myChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Sangat Baik (BSB)', 'Sesuai Harapan (BSH)', 'Mulai Berkembang (MB)', 'Belum Berkembang (BB)'],
+                datasets: [{
+                    data: [counts.BSB, counts.BSH, counts.MB, counts.BB],
+                    backgroundColor: ['#16a34a', '#0284c7', '#ca8a04', '#dc2626'],
+                    borderWidth: 2
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { position: 'bottom' } } }
+        });
+    }
+
+    function updateDashboard() {
+        if (document.getElementById('dash-total-murid')) document.getElementById('dash-total-murid').innerText = dbSiswa.length;
+        if (document.getElementById('dash-dinilai')) document.getElementById('dash-dinilai').innerText = dbNilai.length;
+        // Hitung jumlah guru dari Firestore tidak ada lagi karena auth berbasis Firebase Auth
+        // Widget ini bisa diisi dengan jumlah total nilai atau dikosongkan
+        if (document.getElementById('dash-total-guru')) document.getElementById('dash-total-guru').innerText = '—';
+        renderChart();
+    }
+
+    // ===================================================================
+    // DATA SISWA
+    // ===================================================================
+    const gridContainer = document.getElementById('student-grid');
+
+    function renderKartuSiswa(data) {
+        if (!gridContainer) return;
+        gridContainer.innerHTML = '';
+        for (let siswa of data) {
+            const html = `
+                <div class="student-card">
+                    <button class="btn-delete-card" onclick="hapusSiswa(${siswa.id})"><i class="fa-solid fa-trash"></i></button>
+                    <div class="student-avatar"><i class="fa-solid fa-child"></i></div>
+                    <h3>${siswa.nama}</h3>
+                    <div class="badge-kelas">${siswa.kelas}</div>
+                    <button class="btn-porto" onclick="bukaPortofolio(${siswa.id})"><i class="fa-solid fa-camera-retro"></i> Portofolio</button>
+                </div>`;
+            gridContainer.insertAdjacentHTML('beforeend', html);
+        }
+        updateDashboard();
+    }
+
+    window.hapusSiswa = async function (id) {
+        if (confirm('Yakin ingin menghapus data anak ini secara permanen dari sistem?')) {
+            dbSiswa = dbSiswa.filter(s => s.id !== id);
+            await saveToDatabase();
+            renderKartuSiswa(dbSiswa);
+        }
+    };
+
+    if (document.getElementById('btn-buka-modal')) document.getElementById('btn-buka-modal').addEventListener('click', () => document.getElementById('modal-tambah').style.display = 'flex');
+    if (document.getElementById('btn-tutup-modal')) document.getElementById('btn-tutup-modal').addEventListener('click', () => document.getElementById('modal-tambah').style.display = 'none');
+
+    const formTambahMurid = document.getElementById('form-tambah-murid');
+    if (formTambahMurid) {
+        formTambahMurid.addEventListener('submit', async function (e) {
+            e.preventDefault();
+            let maxId = 0;
+            for (let s of dbSiswa) { if (s.id > maxId) maxId = s.id; }
+            dbSiswa.push({
+                id: maxId + 1,
+                nama: document.getElementById('input-nama-murid').value,
+                kelas: document.getElementById('input-kelas-murid').value,
+                gender: document.getElementById('input-gender-murid').value,
+                wa: document.getElementById('input-wa-murid').value,
+                portofolio: []
+            });
+            await saveToDatabase();
+            renderKartuSiswa(dbSiswa);
+            this.reset();
+            document.getElementById('modal-tambah').style.display = 'none';
+            alert('Murid berhasil ditambahkan ke sistem!');
+        });
+    }
+
+    // ===================================================================
+    // PORTOFOLIO
+    // ===================================================================
+    let activeSiswaIdForPorto = null;
+
+    window.bukaPortofolio = function (id) {
+        activeSiswaIdForPorto = id;
+        const siswa = dbSiswa.find(s => s.id === id);
+        if (!siswa.portofolio) siswa.portofolio = [];
+        if (document.getElementById('porto-nama-anak')) document.getElementById('porto-nama-anak').innerText = "Karya: " + siswa.nama;
+        if (document.getElementById('modal-portofolio')) document.getElementById('modal-portofolio').style.display = 'flex';
+        renderGaleriPortofolio(siswa);
+    };
+
+    function renderGaleriPortofolio(siswa) {
+        const galeri = document.getElementById('porto-gallery');
+        if (!galeri) return;
+        galeri.innerHTML = '';
+        if (!siswa.portofolio || siswa.portofolio.length === 0) {
+            galeri.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color:#888;">Belum ada foto karya anak.</p>';
+            return;
+        }
+        for (let i = 0; i < siswa.portofolio.length; i++) {
+            galeri.innerHTML += `<div class="porto-img-box"><button class="btn-del-foto" onclick="hapusFotoPorto(${siswa.id}, ${i})"><i class="fa-solid fa-times"></i></button><img src="${siswa.portofolio[i]}" alt="Karya Anak"></div>`;
+        }
+    }
+
+    if (document.getElementById('input-foto-porto')) {
+        document.getElementById('input-foto-porto').addEventListener('change', async function (e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            if (file.size > 500000) { alert("Ukuran foto maksimal 500KB agar kuota Firestore tidak cepat penuh!"); return; }
+            const reader = new FileReader();
+            reader.onload = async function (event) {
+                const siswaIndex = dbSiswa.findIndex(s => s.id === activeSiswaIdForPorto);
+                dbSiswa[siswaIndex].portofolio.push(event.target.result);
+                await saveToDatabase();
+                renderGaleriPortofolio(dbSiswa[siswaIndex]);
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    window.hapusFotoPorto = async function (idSiswa, photoIndex) {
+        if (confirm("Hapus foto karya ini dari database?")) {
+            const siswa = dbSiswa.find(s => s.id === idSiswa);
+            siswa.portofolio.splice(photoIndex, 1);
+            await saveToDatabase();
+            renderGaleriPortofolio(siswa);
+        }
+    };
+
+    // ===================================================================
+    // INPUT PENILAIAN, RAPORT, WA, CETAK
+    // ===================================================================
+    function renderListSiswaUntukInput() {
+        const selectStudentList = document.getElementById('select-student-list');
+        if (!selectStudentList) return;
+        selectStudentList.innerHTML = '';
+        for (let siswa of dbSiswa) {
+            const div = document.createElement('div');
+            div.className = 'student-list-item';
+            div.innerHTML = `<div style="background:#e0e5f2; width:40px; height:40px; border-radius:50%; display:flex; align-items:center; justify-content:center; color:#4318FF;"><i class="fa-solid fa-user"></i></div><div><h4 style="font-size:0.95rem;">${siswa.nama}</h4><span style="font-size:0.8rem; color:#A3AED1;">${siswa.kelas}</span></div>`;
+            div.addEventListener('click', () => {
+                document.querySelectorAll('.student-list-item').forEach(el => el.classList.remove('selected'));
+                div.classList.add('selected');
+                if (document.getElementById('form-penilaian-area')) document.getElementById('form-penilaian-area').style.display = 'block';
+                if (document.getElementById('penilaian-nama-anak')) document.getElementById('penilaian-nama-anak').innerText = `Menilai: ${siswa.nama} (${siswa.kelas})`;
+                if (document.getElementById('nilai-id-siswa')) document.getElementById('nilai-id-siswa').value = siswa.id;
+                if (document.getElementById('form-nilai')) document.getElementById('form-nilai').reset();
+            });
+            selectStudentList.appendChild(div);
+        }
+    }
+
+    if (document.getElementById('form-nilai')) {
+        document.getElementById('form-nilai').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const idSiswa = parseInt(document.getElementById('nilai-id-siswa').value);
+            const siswaInfo = dbSiswa.find(s => s.id === idSiswa);
+            if (!siswaInfo) {
+                showToast("Pilih nama anak terlebih dahulu sebelum menyimpan.", "error");
+                return;
+            }
+
+            // Validasi eksplisit: pastikan SEMUA 6 kategori sudah dipilih.
+            // Tanpa pengecekan ini, kategori yang belum dipilih akan membuat
+            // querySelector mengembalikan null, lalu .value pada null
+            // menghentikan script dengan error tanpa pesan yang jelas ke guru —
+            // sehingga terlihat seolah tombol "Simpan Penilaian" tidak bereaksi.
+            const elAgama = document.querySelector('input[name="agama"]:checked');
+            const elMotK = document.querySelector('input[name="motorik_kasar"]:checked');
+            const elMotH = document.querySelector('input[name="motorik_halus"]:checked');
+            const elKog = document.querySelector('input[name="kognitif"]:checked');
+            const elBhs = document.querySelector('input[name="bahasa"]:checked');
+            const elSos = document.querySelector('input[name="sosial"]:checked');
+
+            if (!elAgama || !elMotK || !elMotH || !elKog || !elBhs || !elSos) {
+                showToast("Mohon isi semua 6 kategori penilaian sebelum menyimpan.", "error");
+                return;
+            }
+
+            dbNilai.unshift({
+                idNilai: Date.now(), idSiswa: siswaInfo.id, nama: siswaInfo.nama, wa: siswaInfo.wa || '',
+                agama: elAgama.value,
+                motorikKasar: elMotK.value,
+                motorikHalus: elMotH.value,
+                kognitif: elKog.value,
+                bahasa: elBhs.value,
+                sosial: elSos.value,
+                catatan: document.getElementById('catatan-guru').value || '-',
+                tanggal: new Date().toLocaleDateString('id-ID')
+            });
+            await saveToDatabase();
+            alert(`Penilaian atas nama ${siswaInfo.nama} berhasil disimpan!`);
+            if (document.getElementById('form-penilaian-area')) document.getElementById('form-penilaian-area').style.display = 'none';
+            renderTabelRaport();
+        });
+    }
+
+
+    function renderTabelRaport() {
+        const tbodyRaport = document.getElementById('tbody-raport');
+        if (!tbodyRaport) return;
+        tbodyRaport.innerHTML = '';
+        if (dbNilai.length === 0) {
+            tbodyRaport.innerHTML = '<tr><td colspan="9" style="text-align:center;">Belum ada data penilaian</td></tr>';
+            return;
+        }
+        for (let i = 0; i < dbNilai.length; i++) {
+            let nilai = dbNilai[i];
+            const tr = document.createElement('tr');
+            tr.innerHTML = `<td><strong>${nilai.nama}</strong></td><td><span class="score-badge score-${nilai.agama}">${nilai.agama}</span></td><td><span class="score-badge score-${nilai.motorikKasar}">${nilai.motorikKasar}</span></td><td><span class="score-badge score-${nilai.motorikHalus}">${nilai.motorikHalus}</span></td><td><span class="score-badge score-${nilai.kognitif}">${nilai.kognitif}</span></td><td><span class="score-badge score-${nilai.bahasa}">${nilai.bahasa}</span></td><td><span class="score-badge score-${nilai.sosial}">${nilai.sosial}</span></td><td style="font-size:0.8rem; color:#888;">${nilai.tanggal}</td><td><div class="action-buttons-group"><button class="btn-sm btn-wa" onclick="kirimWA(${i})" title="Kirim ke WhatsApp"><i class="fa-brands fa-whatsapp"></i> WA</button><button class="btn-sm btn-print" onclick="cetakRaport(${i})" title="Cetak Raport"><i class="fa-solid fa-print"></i> Cetak</button></div></td>`;
+            tbodyRaport.appendChild(tr);
+        }
+    }
+
+    window.kirimWA = function (index) {
+        const data = dbNilai[index];
+        if (!data.wa || data.wa === '') { alert("Nomor WhatsApp orang tua belum terdaftar!"); return; }
+        const pesan = `*LAPORAN PERKEMBANGAN ANAK*\n\nHalo Ortu ${data.nama},\n\nRekap hari ini (${data.tanggal}):\nAgama: *${data.agama}*\nMotorik: *${data.motorikKasar}*\nKognitif: *${data.kognitif}*\n\nCatatan: _${data.catatan}_\n\nTerima kasih,\n*${getGuruNamaAktif()}*`;
+        window.open(`https://api.whatsapp.com/send?phone=${data.wa}&text=${encodeURIComponent(pesan)}`, '_blank');
+    };
+
+    window.cetakRaport = function (index) {
+        const data = dbNilai[index];
+        const setEl = (id, val) => { if (document.getElementById(id)) document.getElementById(id).innerText = val; };
+        setEl('print-nama-anak', data.nama); setEl('print-ta', dbSettings.ta); setEl('print-tgl', data.tanggal);
+        setEl('p-agama', data.agama); setEl('p-motk', data.motorikKasar); setEl('p-moth', data.motorikHalus);
+        setEl('p-kog', data.kognitif); setEl('p-bhs', data.bahasa); setEl('p-sos', data.sosial);
+        setEl('p-catatan', data.catatan); setEl('print-kepsek', dbSettings.kepsek || "Kepala Sekolah");
+        setEl('print-guru', getGuruNamaAktif());
+        window.print();
+    };
+
+    // ===================================================================
+    // PENGATURAN SISTEM
+    // ===================================================================
+    if (document.getElementById('form-pengaturan')) {
+        document.getElementById('form-pengaturan').addEventListener('submit', async function (e) {
+            e.preventDefault();
+
+            // Ambil semua nilai dari form
+            dbSettings.namaTk = document.getElementById('set-nama-tk').value.trim();
+            dbSettings.slogan = document.getElementById('set-slogan').value.trim();
+            dbSettings.kepsek = document.getElementById('set-kepsek').value.trim();
+            dbSettings.ta     = document.getElementById('set-ta').value;
+            dbSettings.smt    = document.getElementById('set-smt').value;
+
+            if (!dbSettings.ind) dbSettings.ind = {};
+            dbSettings.ind.agama = document.getElementById('set-ind-agama').value.trim();
+            dbSettings.ind.motk  = document.getElementById('set-ind-motk').value.trim();
+            dbSettings.ind.moth  = document.getElementById('set-ind-moth').value.trim();
+            dbSettings.ind.kog   = document.getElementById('set-ind-kog').value.trim();
+            dbSettings.ind.bhs   = document.getElementById('set-ind-bhs').value.trim();
+            dbSettings.ind.sos   = document.getElementById('set-ind-sos').value.trim();
+
+            // Simpan ke Firestore
+            await saveToDatabase();
+
+            // Langsung terapkan perubahan ke seluruh tampilan web tanpa reload
+            terapkanPengaturanKeUI();
+
+            showToast('\u2705 Pengaturan berhasil disimpan & diterapkan!');
+        });
+    }
+
+    if (document.getElementById('btn-export')) {
+        document.getElementById('btn-export').addEventListener('click', function () {
+            const allData = { siswa: dbSiswa, nilai: dbNilai, settings: dbSettings };
+            const a = document.createElement('a');
+            a.setAttribute("href", "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(allData, null, 2)));
+            a.setAttribute("download", "Backup_SIAKAD_Firebase.json");
+            document.body.appendChild(a); a.click(); a.remove();
+        });
+    }
+
+    if (document.getElementById('btn-import') && document.getElementById('input-import')) {
+        document.getElementById('btn-import').addEventListener('click', () => document.getElementById('input-import').click());
+        document.getElementById('input-import').addEventListener('change', async function (e) {
+            const file = e.target.files[0]; if (!file) return;
+            const reader = new FileReader();
+            reader.onload = async function (event) {
+                try {
+                    const importedData = JSON.parse(event.target.result);
+                    if (importedData.siswa && importedData.nilai && importedData.settings) {
+                        dbSiswa = importedData.siswa;
+                        dbNilai = importedData.nilai;
+                        dbSettings = importedData.settings;
+                        await saveToDatabase();
+                        alert('Data berhasil dipulihkan dari backup!');
+                        window.location.reload();
+                    } else alert('GAGAL: Format JSON tidak valid.');
+                } catch (err) { alert('GAGAL: File rusak atau bukan JSON.'); }
+            };
+            reader.readAsText(file);
+        });
+    }
+
+    if (document.getElementById('btn-reset')) {
+        document.getElementById('btn-reset').addEventListener('click', async function () {
+            if (confirm("⚠️ PERINGATAN!\nHapus SELURUH data dari Firebase?")) {
+                if (prompt("Ketik 'HAPUS':") === "HAPUS") {
+                    dbSiswa = []; dbNilai = [];
+                    await saveToDatabase();
+                    alert('Sistem dikembalikan ke kondisi pabrik.');
+                    window.location.reload();
+                }
+            }
+        });
+    }
+
+    // ===================================================================
+    // MANAJEMEN AKUN GURU - Render daftar guru dari Firestore
+    // ===================================================================
+    function renderDaftarGuru() {
+        const listGuruSettings = document.getElementById('list-guru-settings');
+        if (!listGuruSettings) return;
+        const daftarGuru = dbSettings.daftarGuru || [];
+        if (daftarGuru.length === 0) {
+            listGuruSettings.innerHTML = `<li style="color: var(--text-gray); font-size:0.85rem; list-style:none; padding: 8px 0;">
+                <i class="fa-solid fa-circle-info" style="color:var(--primary); margin-right:6px;"></i>
+                Belum ada akun guru terdaftar. Guru bisa daftar via halaman Register.
+            </li>`;
+            return;
+        }
+        listGuruSettings.innerHTML = '';
+        daftarGuru.forEach((guru, idx) => {
+            const li = document.createElement('li');
+            li.innerHTML = `
+                <span style="display:flex; align-items:center; gap:10px;">
+                    <img src="${guru.foto || `https://ui-avatars.com/api/?name=${encodeURIComponent(guru.nama)}&background=4318FF&color=fff&size=32`}"
+                         style="width:32px;height:32px;border-radius:50%;object-fit:cover;">
+                    <span>${guru.nama}</span>
+                </span>
+                <button class="btn-delete-guru" onclick="hapusAkunGuru(${idx})" title="Hapus dari daftar">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>`;
+            listGuruSettings.appendChild(li);
+        });
+    }
+
+    window.hapusAkunGuru = async function(idx) {
+        if (!dbSettings.daftarGuru) return;
+        const nama = dbSettings.daftarGuru[idx]?.nama || 'guru ini';
+        if (confirm(`Hapus "${nama}" dari daftar guru?\nCatatan: akun Firebase Auth-nya tidak terhapus, hanya dihapus dari daftar tampilan.`)) {
+            dbSettings.daftarGuru.splice(idx, 1);
+            await saveToDatabase();
+            renderDaftarGuru();
+            showToast(`Akun ${nama} dihapus dari daftar.`);
+        }
+    };
+
+    // Expose agar bisa dipanggil setelah Firestore update
+    window._renderDaftarGuru = renderDaftarGuru;
+
+    // Isi jembatan applyUIRef DI DALAM closure ini, karena renderKartuSiswa,
+    // renderTabelRaport, dan updateDashboard hanya bisa diakses dari sini.
+    // terapkanPengaturanKeUI sendiri berada di scope global (di luar closure
+    // ini) tapi tetap bisa dipanggil dari dalam sini karena closure boleh
+    // mengakses scope luar — arah aksesnya searah, bukan sebaliknya.
+    applyUIRef = function () {
+        renderKartuSiswa(dbSiswa);
+        renderTabelRaport();
+        updateDashboard();
+        terapkanPengaturanKeUI();
+    };
+    // Jika listener Firestore sudah lebih dulu menerima data sebelum applyUIRef
+    // terisi (misal koneksi sangat cepat), panggil sekali di sini agar UI
+    // langsung terisi tanpa menunggu trigger snapshot berikutnya.
+    applyUIRef();
+
+});
+
+// ===================================================================
+// HELPER FUNCTIONS
+// ===================================================================
+
+/**
+ * Ambil nama guru yang sedang login dari Firebase Auth
+ * Menggantikan: dbSettings.guru[dbSettings.activeGuruIndex].nama
+ */
+function getGuruNamaAktif() {
+    if (auth.currentUser) {
+        return auth.currentUser.displayName || auth.currentUser.email || 'Guru';
+    }
+    return 'Guru';
+}
+
+/**
+ * Update tampilan nama & foto di topbar dari Firebase Auth
+ */
+function updateProfilHeader() {
+    const user = auth.currentUser;
+    if (!user) return;
+
+    const nama = user.displayName || user.email;
+    const foto = user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(nama)}&background=FF9F1C&color=fff`;
+
+    if (document.getElementById('topbar-name')) document.getElementById('topbar-name').innerText = nama;
+    if (document.getElementById('topbar-avatar')) document.getElementById('topbar-avatar').src = foto;
+}
+
+/**
+ * Terapkan dbSettings ke elemen-elemen UI
+ */
+function terapkanPengaturanKeUI() {
+    const s = dbSettings;
+    if (!s) return;
+
+    // ── Helper functions ──────────────────────────────────────────────────
+    const setVal = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.value = (val !== undefined && val !== null) ? val : '';
+    };
+    const setTxt = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.innerText = (val !== undefined && val !== null) ? val : '';
+    };
+    const setSelect = (id, val) => {
+        const el = document.getElementById(id);
+        if (!el || val === undefined || val === null) return;
+        for (let opt of el.options) {
+            if (opt.value === val) { el.value = val; return; }
+        }
+        // fallback: partial match
+        const v = String(val).toLowerCase();
+        for (let opt of el.options) {
+            if (opt.value.toLowerCase().includes(v) || v.includes(opt.value.toLowerCase())) {
+                el.value = opt.value; return;
+            }
+        }
+    };
+
+    // ── Sidebar brand ─────────────────────────────────────────────────────
+    setTxt('brand-nama-sekolah', s.namaTk);
+
+    // ── Login screen nama TK ──────────────────────────────────────────────
+    setTxt('login-nama-tk', s.namaTk);
+
+    // ── Topbar: Tahun Ajaran & Semester (update span langsung, bukan innerHTML) ──
+    setTxt('header-ta',  s.ta);
+    setTxt('header-smt', s.smt);
+
+    // ── Tab browser title ─────────────────────────────────────────────────
+    document.title = 'SIAKAD ' + s.namaTk;
+
+    // ── Print area ────────────────────────────────────────────────────────
+    setTxt('print-nama-tk', s.namaTk);
+    setTxt('print-slogan',  s.slogan);
+
+    // ── Form Pengaturan Sistem ────────────────────────────────────────────
+    setVal('set-nama-tk', s.namaTk);
+    setVal('set-slogan',  s.slogan);
+    setVal('set-kepsek',  s.kepsek);
+    setSelect('set-ta',  s.ta);
+    setSelect('set-smt', s.smt);
+
+    // ── Indikator Penilaian ───────────────────────────────────────────────
+    if (s.ind) {
+        setVal('set-ind-agama', s.ind.agama);
+        setVal('set-ind-motk',  s.ind.motk);
+        setVal('set-ind-moth',  s.ind.moth);
+        setVal('set-ind-kog',   s.ind.kog);
+        setVal('set-ind-bhs',   s.ind.bhs);
+        setVal('set-ind-sos',   s.ind.sos);
+
+        setTxt('ind-text-agama', s.ind.agama);
+        setTxt('ind-text-motk',  s.ind.motk);
+        setTxt('ind-text-moth',  s.ind.moth);
+        setTxt('ind-text-kog',   s.ind.kog);
+        setTxt('ind-text-bhs',   s.ind.bhs);
+        setTxt('ind-text-sos',   s.ind.sos);
+    }
+
+    // ── Daftar guru ───────────────────────────────────────────────────────
+    if (typeof window._renderDaftarGuru === 'function') window._renderDaftarGuru();
+}
+
+/**
+ * Toast notifikasi ringan (opsional, lebih enak dari alert)
+ */
+async function syncGuruKeFirestore(user) {
+    try {
+        const docRef = doc(db, 'siakad', 'main');
+        const snap = await getDoc(docRef);
+        if (!snap.exists()) return;
+        const data = snap.data();
+        const settings = data.settings || {};
+        if (!settings.daftarGuru) settings.daftarGuru = [];
+        const sudahAda = settings.daftarGuru.some(g => g.uid === user.uid);
+        if (!sudahAda) {
+            const nama = user.displayName || user.email;
+            settings.daftarGuru.push({
+                uid: user.uid,
+                nama: nama,
+                email: user.email,
+                foto: user.photoURL || `https://ui-avatars.com/api/?name=${encodeURIComponent(nama)}&background=4318FF&color=fff`,
+                terdaftar: new Date().toLocaleDateString('id-ID')
+            });
+            await setDoc(docRef, { ...data, settings: settings }, { merge: true });
+        }
+    } catch(err) { console.warn('syncGuru error:', err); }
+}
+
+function showToast(message, type = 'success') {
+    const toast = document.createElement('div');
+    toast.style.cssText = `position:fixed; bottom:30px; right:30px; background:${type === 'error' ? '#EE5D50' : '#05CD99'}; color:white; padding:14px 22px; border-radius:12px; font-weight:600; z-index:9999; box-shadow:0 4px 20px rgba(0,0,0,0.2); animation: popIn 0.3s ease;`;
+    toast.innerText = message;
+    document.body.appendChild(toast);
+    setTimeout(() => toast.remove(), 3000);
+}
+
+// Catatan: sebelumnya di sini ada patch `window.renderKartuSiswa = function(){}`
+// yang KOSONG — ini menimpa nama renderKartuSiswa secara global dengan fungsi
+// tanpa isi, sehingga render kartu siswa gagal diam-diam setiap kali dipanggil
+// dari luar closure ini. Patch tersebut sudah dihapus dan digantikan solusi
+// applyUIRef di atas, yang memanggil versi ASLI renderKartuSiswa dari scope ini.
+
+</script>
+</body>
+</html>
